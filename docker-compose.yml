@@ -1,0 +1,49 @@
+# Local stack: PostgreSQL+pgvector, API, job worker and the built frontend.
+#   cp .env.example .env    # then edit values
+#   docker compose up --build
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: yojana
+      POSTGRES_PASSWORD: yojana
+      POSTGRES_DB: yojana_mitra
+    ports: ["5432:5432"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./backend/scripts/init-test-db.sql:/docker-entrypoint-initdb.d/init-test-db.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U yojana -d yojana_mitra"]
+      interval: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://yojana:yojana@db:5432/yojana_mitra
+      JOBS_MODE: worker
+    depends_on:
+      db: { condition: service_healthy }
+    volumes: [uploads:/data/uploads]
+    ports: ["8000:8000"]
+
+  worker:
+    build: ./backend
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://yojana:yojana@db:5432/yojana_mitra
+      JOBS_MODE: worker
+    command: ["python", "-m", "app.workers.runner"]
+    depends_on:
+      backend: { condition: service_started }
+    volumes: [uploads:/data/uploads]
+
+  frontend:
+    build: ./frontend
+    depends_on: [backend]
+    ports: ["8080:80"]
+
+volumes:
+  pgdata:
+  uploads:

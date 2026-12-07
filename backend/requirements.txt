@@ -1,0 +1,29 @@
+# Runtime
+fastapi==0.115.6
+uvicorn[standard]==0.32.1
+pydantic==2.10.4
+pydantic-settings==2.7.0
+email-validator==2.2.0
+SQLAlchemy==2.0.36
+alembic==1.14.0
+psycopg[binary]==3.2.3
+pgvector==0.3.6
+argon2-cffi==23.1.0
+PyJWT==2.10.1
+python-multipart==0.0.20
+httpx==0.28.1
+
+# Documents
+PyMuPDF==1.25.1
+pypdf==5.1.0
+pytesseract==0.3.13
+Pillow==11.0.0
+
+# AI
+langchain-core==0.3.28
+langchain-openai==0.2.14
+langchain-anthropic==0.3.1
+langgraph==0.2.60
+
+# Tests
+pytest==8.3.4

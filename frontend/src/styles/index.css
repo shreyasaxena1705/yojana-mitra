@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+/* Design tokens (docs/design.md). One accent (turmeric); status colours are calm and
+   never use red for "does not match", because that is information, not an error. */
+@theme {
+  --font-sans: "Mukta", "Noto Sans Devanagari", system-ui, sans-serif;
+
+  --color-ink: #0B4F8A;
+  --color-ink-soft: #1565A8;
+  --color-text: #1B2432;
+  --color-muted: #526071;
+  --color-paper: #F4F6F9;
+  --color-surface: #FFFFFF;
+  --color-line: #DCE3EC;
+  --color-accent: #E06300;
+  --color-accent-soft: #FFF1E5;
+
+  --color-match: #0E7A3E;
+  --color-match-soft: #E6F4EC;
+  --color-info: #B25B00;
+  --color-info-soft: #FFF3E0;
+  --color-nomatch: #526071;
+  --color-nomatch-soft: #ECEFF4;
+  --color-danger: #B3261E;
+  --color-danger-soft: #FBE9E7;
+
+  --radius-card: 8px;
+  --radius-control: 6px;
+}
+
+@layer base {
+  html { background: var(--color-paper); color: var(--color-text); }
+  body { font-family: var(--font-sans); font-size: 1rem; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { color: var(--color-ink); line-height: 1.2; font-weight: 700; }
+  :focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; border-radius: 4px; }
+  ::selection { background: var(--color-accent-soft); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* The one orchestrated moment: ledger rows stamp in when a result first appears. */
+@keyframes stamp {
+  from { transform: scale(1.4) rotate(calc(var(--tilt, 0deg) - 10deg)); opacity: 0; }
+  to { transform: scale(1) rotate(var(--tilt, 0deg)); opacity: 1; }
+}
+.stamp { animation: stamp 260ms cubic-bezier(.2,.9,.3,1.2) both; transform: rotate(var(--tilt, 0deg)); }
+
+/* Passbook / register paper: faint ruled lines with a red margin rule, like a sarkari register. */
+.ruled {
+  background-color: #FFFEFB;
+  background-image:
+    linear-gradient(90deg, transparent 2.75rem, #E9B8B1 2.75rem, #E9B8B1 calc(2.75rem + 1px), transparent calc(2.75rem + 1px)),
+    repeating-linear-gradient(180deg, transparent 0, transparent calc(3rem - 1px), #DCE3EE calc(3rem - 1px), #DCE3EE 3rem);
+}
+
+/* Register list with rows of varying height: keep the margin rule, use real row dividers. */
+.register {
+  background-color: #FFFEFB;
+  background-image: linear-gradient(90deg, transparent 2.75rem, #E9B8B1 2.75rem, #E9B8B1 calc(2.75rem + 1px), transparent calc(2.75rem + 1px));
+}
+.register > li + li { border-top: 1px solid #DCE3EE; }
